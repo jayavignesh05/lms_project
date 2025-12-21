@@ -14,8 +14,8 @@ app.use(express.urlencoded({ extended: true, limit: "10mb" }));
 // 3. Enable CORS (Updated for Vercel)
 app.use(cors({
   origin: [
-    "https://students-learning-web.vercel.app", // Unga Vercel App
-    "http://localhost:3000",                    // Local React (Create React App)
+    "https://students-learning-web.vercel.app", 
+    "http://localhost:3000",                   
     "http://localhost:5173"                     // Local React (Vite)
   ], 
   methods: ["GET", "POST", "PUT", "DELETE"],
