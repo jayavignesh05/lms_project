@@ -2,7 +2,7 @@ import React, { useState, useEffect } from "react";
 import axios from "axios";
 import { NavLink, useLocation } from "react-router-dom";
 import "./sidebar.css";
-import caddCentreLogo from "../assets/caddcentre.png";
+import caddCentreLogo from "../assets/LMS.png";
 import { VscHome } from "react-icons/vsc";
 import { LuGraduationCap } from "react-icons/lu";
 import { BsPerson, BsTelephone, BsSuitcaseLg } from "react-icons/bs";
@@ -67,9 +67,14 @@ export default function Sidebar({ isSidebarOpen, toggleSidebar }) {
         className={`leftside d-flex flex-column vh-100 bg-white border-end ${isSidebarOpen ? "open" : "collapsed"
           }`}
       >
-        <div className="top-left d-flex align-items-center border-bottom p-3 justify-center">
+        <div className="top-left d-flex align-items-center border-bottom p-2 justify-content-center">
           {isSidebarOpen && (
-            <img src={caddCentreLogo} alt="CADD Centre Logo" loading="eager" />
+            <img
+              src={caddCentreLogo}
+              alt="CADD Centre Logo"
+              loading="eager"
+              className="position-absolute top-50 start-50 translate-middle "
+            />
           )}
           <button
             className={`btn p-0  ${isSidebarOpen ? "ms-auto position-relative right-2" : "mx-auto"

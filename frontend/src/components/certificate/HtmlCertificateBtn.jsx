@@ -42,7 +42,7 @@ const HtmlCertificateBtn = ({ studentName, courseName }) => {
 
     let logoImg;
     try {
-      logoImg = await loadImage("../../../src/assets/caddcentre.png");
+      logoImg = await loadImage("../../../src/assets/LMS.png");
     } catch {
       console.warn("Logo not found, proceeding without it.");
     }
@@ -63,8 +63,18 @@ const HtmlCertificateBtn = ({ studentName, courseName }) => {
     doc.rect(18, 18, width - 36, height - 36);
 
     if (logoImg) {
-      const logoW = 40;
-      const logoH = 15;
+      const imgRatio = logoImg.width / logoImg.height;
+      const maxW = 60;
+      const maxH = 25;
+
+      let logoW = maxW;
+      let logoH = logoW / imgRatio;
+
+      if (logoH > maxH) {
+        logoH = maxH;
+        logoW = logoH * imgRatio;
+      }
+
       doc.addImage(logoImg, "PNG", (width / 2) - (logoW / 2), 25, logoW, logoH);
     }
 
@@ -118,16 +128,16 @@ const HtmlCertificateBtn = ({ studentName, courseName }) => {
     });
 
     const footerY = 170;
-    
+
     doc.setFont("helvetica", "bold");
     doc.setFontSize(12);
     doc.setTextColor(BLUE);
     doc.text(today, 60, footerY, { align: "center" });
-    
+
     doc.setDrawColor(GREY);
     doc.setLineWidth(0.5);
     doc.line(40, footerY + 2, 80, footerY + 2);
-    
+
     doc.setFont("helvetica", "normal");
     doc.setFontSize(10);
     doc.setTextColor(GREY);
@@ -137,9 +147,9 @@ const HtmlCertificateBtn = ({ studentName, courseName }) => {
     doc.setFontSize(20);
     doc.setTextColor(0, 0, 0);
     doc.text("Director", width - 60, footerY, { align: "center" });
-    
+
     doc.line(width - 80, footerY + 2, width - 40, footerY + 2);
-    
+
     doc.setFont("helvetica", "normal");
     doc.setFontSize(10);
     doc.setTextColor(GREY);

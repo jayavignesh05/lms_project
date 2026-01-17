@@ -16,7 +16,9 @@
 
 .top-left img {
   max-width: 100%;
-  height: 70px;
+  max-height: 90px;
+  width: auto;
+  object-fit: contain;
 }
 
 .bottom-left li {
@@ -42,30 +44,36 @@
   color: #ffffff;
   font-weight: 500;
 }
+
 .sidebar-link.active svg {
   color: #ffffff;
 }
 
 .sidebar-link span {
   transition: opacity 0.2s ease, width 0.2s ease;
-  
+
 }
 
 /* --- Styles for when the sidebar is collapsed --- */
 .leftside.collapsed {
-  width: 80px; /* Collapsed width */
+  width: 80px;
+  /* Collapsed width */
 }
 
 .leftside.collapsed .sidebar-link-text {
-  display: none; /* Hide the text label */
+  display: none;
+  /* Hide the text label */
 }
 
 .leftside.collapsed .sidebar-link {
-  justify-content: center; /* Center the icon */
+  justify-content: center;
+  /* Center the icon */
 }
 
 .leftside.collapsed .top-left img {
-  height: 45px; /* Make logo smaller */
+  max-height: 45px;
+  /* Make logo smaller */
+  width: auto;
 }
 
 /* --- Styles for the main content area --- */
@@ -74,5 +82,6 @@
 }
 
 .rightside.collapsed {
-  margin-left: 80px; /* Adjust margin when sidebar is collapsed */
+  margin-left: 80px;
+  /* Adjust margin when sidebar is collapsed */
 }

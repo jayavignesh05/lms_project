@@ -1,5 +1,5 @@
 import React from "react";
-import logo from "../assets/caddcentre.png";
+import logo from "../assets/LMS.png";
 import "./PrivacyPolicy.css";
 import { BiArrowBack } from "react-icons/bi";
 import { NavLink } from "react-router-dom";

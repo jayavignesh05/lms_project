@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import axios from "axios";
 import "./style.css";
 import loginImage from "../assets/loginimage.jpg";
-import caddCentreLogo from "../assets/caddcentre.png";
+import caddCentreLogo from "../assets/LMS.png";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 
