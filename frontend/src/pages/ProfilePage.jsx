@@ -29,12 +29,12 @@ const ProfilePage = () => {
   };
   const handleEditEnd = () => {
     setActiveEditingCard(null);
-    
+
   };
   const educationsContainerRef = useRef(null);
   const experiencesContainerRef = useRef(null);
   const addressesContainerRef = useRef(null);
-  const base_api = "https://student-leaning.onrender.com/api";
+  const base_api = "/api";
 
   const fetchAllData = async () => {
     const token = localStorage.getItem("token");
@@ -87,9 +87,8 @@ const ProfilePage = () => {
 
   return (
     <div
-      className={`profile-page-wrapper ${
-        activeEditingCard ? "editing-active" : ""
-      }`}
+      className={`profile-page-wrapper ${activeEditingCard ? "editing-active" : ""
+        }`}
     >
       <ToastContainer position="top-right" autoClose={3000} />
       <div className="profile-grid-container">

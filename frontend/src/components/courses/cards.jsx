@@ -11,7 +11,7 @@ const Cards = () => {
   const [filter, setFilter] = useState("all");
   const [error, setError] = useState(null);
 
-  const base_api = "https://student-leaning.onrender.com/api";
+  const base_api = "/api";
 
   const token = localStorage.getItem("token");
 
@@ -128,9 +128,8 @@ const SingleCourseCard = ({ course, base_api }) => {
             loading="eager"
           />
           <span
-            className={`status-badge ${
-              course.status === 1 ? "status-active" : "status-completed"
-            }`}
+            className={`status-badge ${course.status === 1 ? "status-active" : "status-completed"
+              }`}
           >
             {course.status === 1 ? "inprogress" : "Finished"}
           </span>

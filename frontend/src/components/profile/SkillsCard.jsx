@@ -9,9 +9,9 @@ const SkillsCard = ({ onDataChange, onEditStart, onEditEnd }) => {
   const [skills, setSkills] = useState([]);
   const [newSkill, setNewSkill] = useState("");
   const [loading, setLoading] = useState(false);
-  
+
   // Ensure this API URL is correct
-  const base_api = "https://student-leaning.onrender.com/api";
+  const base_api = "/api";
 
   const fetchSkills = async () => {
     const token = localStorage.getItem("token");
@@ -36,7 +36,7 @@ const SkillsCard = ({ onDataChange, onEditStart, onEditEnd }) => {
   const handleCancel = () => {
     setIsEditing(false);
     fetchSkills(); // Revert back to original
-    setNewSkill(""); 
+    setNewSkill("");
     if (onEditEnd) onEditEnd();
   };
 
@@ -44,11 +44,11 @@ const SkillsCard = ({ onDataChange, onEditStart, onEditEnd }) => {
     if (e.key === "Enter" && newSkill.trim() !== "") {
       e.preventDefault();
       const skillToAdd = newSkill.trim();
-      
+
       if (!skills.includes(skillToAdd)) {
         setSkills((prev) => [...prev, skillToAdd]);
       }
-      setNewSkill(""); 
+      setNewSkill("");
     }
   };
 
@@ -60,7 +60,7 @@ const SkillsCard = ({ onDataChange, onEditStart, onEditEnd }) => {
   const handleSave = async () => {
     const token = localStorage.getItem("token");
     setLoading(true);
-    
+
     try {
       // 1. Create a copy of current skills
       let finalSkills = [...skills];
@@ -76,20 +76,20 @@ const SkillsCard = ({ onDataChange, onEditStart, onEditEnd }) => {
 
       // 3. Send the FINAL list (Existing + Pending Input)
       await axios.put(`${base_api}/profile/updateskills`, { skills: finalSkills, token });
-      
+
       toast.success("Skills updated!");
-      
+
       // 4. Update UI state immediately
       setSkills(finalSkills);
       setNewSkill(""); // Clear the input box
       setIsEditing(false);
-      
+
       // 5. Background Refresh
-      fetchSkills(); 
-      
+      fetchSkills();
+
       if (onDataChange) onDataChange();
       if (onEditEnd) onEditEnd();
-      
+
     } catch (err) {
       console.error(err);
       toast.error("Failed to update skills.");
@@ -102,19 +102,19 @@ const SkillsCard = ({ onDataChange, onEditStart, onEditEnd }) => {
     <div className={`grid-card skills-card ${isEditing ? "is-editing" : ""}`}>
       <div className="skills-header">
         <h3>Skills</h3>
-        
+
         {isEditing && (
-            <div className="skill-input-wrapper">
+          <div className="skill-input-wrapper">
             <input
-                type="text"
-                className="skill-input"
-                placeholder="Type Skill & Press Enter..."
-                value={newSkill}
-                onChange={(e) => setNewSkill(e.target.value)}
-                onKeyDown={handleKeyDown}
-                autoFocus
+              type="text"
+              className="skill-input"
+              placeholder="Type Skill & Press Enter..."
+              value={newSkill}
+              onChange={(e) => setNewSkill(e.target.value)}
+              onKeyDown={handleKeyDown}
+              autoFocus
             />
-            </div>
+          </div>
         )}
       </div>
 

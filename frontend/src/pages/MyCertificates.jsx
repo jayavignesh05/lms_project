@@ -9,7 +9,7 @@ const MyCertificates = () => {
   const [certificates, setCertificates] = useState([]);
   const [loading, setLoading] = useState(true);
 
-  const base_api = "https://student-leaning.onrender.com/api";
+  const base_api = "/api";
   const token = localStorage.getItem("token");
 
   const studentName = localStorage.getItem("userName") || "Student";
@@ -81,7 +81,7 @@ const MyCertificates = () => {
 
       {certificates.length > 0 ? (
         <div className="cert-grid">
-          {certificates.map((cert ,index) => (
+          {certificates.map((cert, index) => (
             <div key={cert.user_course_id || index} className="cert-card">
 
               <div className="cert-icon-box">

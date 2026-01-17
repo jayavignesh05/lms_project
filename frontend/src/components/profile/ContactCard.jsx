@@ -14,7 +14,7 @@ import dayjs from "dayjs";
 const ContactCard = ({ profileData, onDataChange, onEditStart, onEditEnd }) => {
   const [isEditing, setIsEditing] = useState(false);
   const [formData, setFormData] = useState({});
-  const base_api = "https://student-leaning.onrender.com/api";
+  const base_api = "/api";
 
   const handleEditClick = () => {
     setFormData({

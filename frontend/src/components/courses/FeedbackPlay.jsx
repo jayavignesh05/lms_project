@@ -13,7 +13,7 @@ const FeedbackPlay = ({ courseId, onBack }) => {
   // NEW: State to track current question index
   const [currentQIndex, setCurrentQIndex] = useState(0);
 
-  const base_api = "https://student-leaning.onrender.com/api";
+  const base_api = "/api";
 
   useEffect(() => {
     axios.get(`${base_api}/courses/feedback-questions/${courseId}`)

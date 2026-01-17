@@ -19,7 +19,7 @@ const ExperienceCard = ({
     designations: [],
   });
   const containerRef = useRef(null);
-  const base_api = "https://student-leaning.onrender.com/api";
+  const base_api = "/api";
 
   const fetchDropdowns = async () => {
     const [compRes, desRes] = await Promise.all([
@@ -87,13 +87,13 @@ const ExperienceCard = ({
             try {
               const res = await axios.post(`${base_api}/location/newcompanies`, { name: exp.company_name });
               company_id = res.data.companyId;
-            } catch {}
+            } catch { }
           }
           if (!designation_id && exp.designation_name) {
             try {
               const res = await axios.post(`${base_api}/location/newdesignations`, { name: exp.designation_name });
               designation_id = res.data.designationId;
-            } catch {}
+            } catch { }
           }
           return { ...exp, company_id, designation_id };
         })

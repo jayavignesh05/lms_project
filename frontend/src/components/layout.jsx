@@ -21,7 +21,7 @@ export default function Layout() {
 
       try {
         const picRes = await axios.post(
-          `https://student-leaning.onrender.com/api/profile/getProfilePic`,
+          `/api/profile/getProfilePic`,
           { token },
           { responseType: "blob" }
         );

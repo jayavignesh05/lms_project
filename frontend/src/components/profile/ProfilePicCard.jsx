@@ -5,7 +5,7 @@ import { toast } from "react-toastify";
 
 const ProfilePicCard = ({ profilePic, setProfilePic, defaultImage }) => {
   const fileInputRef = useRef(null);
-  const base_api = "https://student-leaning.onrender.com/api";
+  const base_api = "/api";
 
   const handleProfilePicEditClick = () => {
     fileInputRef.current.click();
@@ -42,7 +42,7 @@ const ProfilePicCard = ({ profilePic, setProfilePic, defaultImage }) => {
   return (
     <div className="grid-card profile-pic-card">
       <div className="profile-pic">
-        <img src={profilePic || defaultImage} alt="Profile" loading="eager"/>
+        <img src={profilePic || defaultImage} alt="Profile" loading="eager" />
         <div className="profile-pic-edit" onClick={handleProfilePicEditClick}>
           <MdOutlineEdit />
         </div>

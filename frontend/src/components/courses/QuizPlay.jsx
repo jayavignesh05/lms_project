@@ -9,11 +9,11 @@ const QuizPlay = ({ courseId, onBack }) => {
   const [answers, setAnswers] = useState({});
   const [score, setScore] = useState(0);
   const [showResult, setShowResult] = useState(false);
-  
+
   // NEW: State to track the current question number (0, 1, 2...)
   const [currentQIndex, setCurrentQIndex] = useState(0);
 
-  const base_api = "https://student-leaning.onrender.com/api";
+  const base_api = "/api";
 
   useEffect(() => {
     axios.get(`${base_api}/courses/quiz-questions/${courseId}`)
@@ -69,7 +69,7 @@ const QuizPlay = ({ courseId, onBack }) => {
         <button onClick={onBack} className="back-btn" >
           <FaArrowLeft /> Quit Quiz
         </button>
-        
+
         {/* Progress Indicator */}
         {!showResult && (
           <span className="quiz-progress">
@@ -92,7 +92,7 @@ const QuizPlay = ({ courseId, onBack }) => {
       ) : (
         /* --- SINGLE QUESTION VIEW --- */
         <div className="single-question-view">
-          
+
           {/* Question Card */}
           <div className="question-card active-card">
             <p className="q-text">
@@ -121,11 +121,11 @@ const QuizPlay = ({ courseId, onBack }) => {
 
           {/* Navigation Footer (Prev / Next / Submit) */}
           <div className="quiz-navigation">
-            
+
             {/* Previous Button */}
-            <button 
-              className="nav-btn prev-btn" 
-              onClick={handlePrev} 
+            <button
+              className="nav-btn prev-btn"
+              onClick={handlePrev}
               disabled={currentQIndex === 0}
             >
               <FaChevronLeft /> Previous
@@ -141,7 +141,7 @@ const QuizPlay = ({ courseId, onBack }) => {
                 Next <FaChevronRight />
               </button>
             )}
-            
+
           </div>
 
         </div>

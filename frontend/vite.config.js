@@ -8,5 +8,17 @@ export default defineConfig({
   server: {
     port: 5175,
     allowedHosts: true,
+    proxy: {
+      "/api": {
+        target: "https://student-leaning.onrender.com",
+        changeOrigin: true,
+        secure: false,
+      },
+      "/uploads": {
+        target: "https://student-leaning.onrender.com",
+        changeOrigin: true,
+        secure: false,
+      },
+    },
   },
 });

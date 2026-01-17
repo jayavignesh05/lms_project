@@ -22,7 +22,7 @@ export default function Sidebar({ isSidebarOpen, toggleSidebar }) {
     const fetchSidebarData = async () => {
       try {
         const response = await axios.get(
-          "https://student-leaning.onrender.com/api/side/sidebar"
+          "/api/side/sidebar"
         );
         // Add the new "Test" item to the list from the API
         const updatedNavItems = [
@@ -64,18 +64,16 @@ export default function Sidebar({ isSidebarOpen, toggleSidebar }) {
   return (
     <>
       <div
-        className={`leftside d-flex flex-column vh-100 bg-white border-end ${
-          isSidebarOpen ? "open" : "collapsed"
-        }`}
+        className={`leftside d-flex flex-column vh-100 bg-white border-end ${isSidebarOpen ? "open" : "collapsed"
+          }`}
       >
         <div className="top-left d-flex align-items-center border-bottom p-3 justify-center">
           {isSidebarOpen && (
             <img src={caddCentreLogo} alt="CADD Centre Logo" loading="eager" />
           )}
           <button
-            className={`btn p-0  ${
-              isSidebarOpen ? "ms-auto position-relative right-2" : "mx-auto"
-            }`}
+            className={`btn p-0  ${isSidebarOpen ? "ms-auto position-relative right-2" : "mx-auto"
+              }`}
             onClick={toggleSidebar}
           >
             {isSidebarOpen ? (
@@ -105,9 +103,8 @@ export default function Sidebar({ isSidebarOpen, toggleSidebar }) {
                     ) {
                       finalIsActive = true;
                     }
-                    return `sidebar-link d-flex align-items-center gap-3 p-3 rounded-3 text-decoration-none ${
-                      finalIsActive ? "active" : ""
-                    }`;
+                    return `sidebar-link d-flex align-items-center gap-3 p-3 rounded-3 text-decoration-none ${finalIsActive ? "active" : ""
+                      }`;
                   }}
                   to={
                     item.name === "My Courses"

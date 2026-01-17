@@ -14,7 +14,7 @@ const EducationCard = ({ educationData, onDataChange, onEditStart, onEditEnd }) 
     institutes: [],
   });
   const containerRef = useRef(null);
-  const base_api = "https://student-leaning.onrender.com/api";
+  const base_api = "/api";
 
   const fetchDropdowns = async () => {
     const [degRes, instRes] = await Promise.all([
@@ -80,13 +80,13 @@ const EducationCard = ({ educationData, onDataChange, onEditStart, onEditEnd }) 
             try {
               const res = await axios.post(`${base_api}/location/newdegrees`, { name: edu.name });
               degree_id = res.data.degreeId;
-            } catch {}
+            } catch { }
           }
           if (!institute_id && edu.institute_name) {
             try {
               const res = await axios.post(`${base_api}/location/newinstitutes`, { name: edu.institute_name });
               institute_id = res.data.instituteId;
-            } catch {}
+            } catch { }
           }
           return { ...edu, degree_id, institute_id };
         })

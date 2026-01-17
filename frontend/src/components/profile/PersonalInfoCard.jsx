@@ -23,7 +23,7 @@ const PersonalInfoCard = ({
     states: [],
   });
   const containerRef = useRef(null);
-  const base_api = "https://student-leaning.onrender.com/api";
+  const base_api = "/api";
 
   const fetchDropdowns = async () => {
     const [gen, count] = await Promise.all([
@@ -120,9 +120,8 @@ const PersonalInfoCard = ({
 
   return (
     <div
-      className={`grid-card profile-summary-card ${
-        isEditing ? "is-editing" : ""
-      }`}
+      className={`grid-card profile-summary-card ${isEditing ? "is-editing" : ""
+        }`}
     >
       <h3>Personal Information</h3>
       {isEditing ? (
