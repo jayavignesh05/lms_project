@@ -1,6 +1,14 @@
 {
   "rewrites": [
     {
+      "source": "/api/(.*)",
+      "destination": "https://student-leaning.onrender.com/api/$1"
+    },
+    {
+      "source": "/uploads/(.*)",
+      "destination": "https://student-leaning.onrender.com/uploads/$1"
+    },
+    {
       "source": "/(.*)",
       "destination": "/"
     }
